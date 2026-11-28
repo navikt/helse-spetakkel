@@ -1,10 +1,21 @@
 # Spetakkel [![Actions Status](https://github.com/navikt/helse-spetakkel/actions/workflows/main.yml/badge.svg)](https://github.com/navikt/helse-spetakkel/actions)
 
-Produserer diverse metrikker fra hendelser i sykepenge-domenet
+Lager metrikker fra hendelsene på rapiden og gjør dem tilgjengelige for Prometheus.
 
-Lytter på sykepenger sin rapid og eksponerer metrikker via Prometheus.
+## Hva appen gjør
 
-# Henvendelser
+- Teller alle hendelser på rapiden, fordelt på hendelsesnavn.
+- Teller behov, behov som ikke fikk fullstendig løsning, aktiviteter i aktivitetsloggen, påminnelser, godkjenningsbehov og vurderinger av medlemskap.
+- Følger med på hvilken tilstand vedtaksperiodene er i, og hvor mange perioder som står i hver tilstand. Appen lagrer tilstandene i en egen database for å kunne telle dem.
+- Sier fra når en vedtaksperiode går i ring mellom de samme tilstandene.
+
+## Integrasjoner
+
+- **Mottar** hendelser fra rapiden.
+- **Sender** en melding på rapiden når en vedtaksperiode går i ring. Spammer varsler om det på Slack.
+- **Eksponerer** metrikkene på `/metrics`, der Prometheus henter dem.
+
+## Henvendelser
 
 Spørsmål knyttet til koden eller prosjektet kan stilles som issues her på GitHub.
 
